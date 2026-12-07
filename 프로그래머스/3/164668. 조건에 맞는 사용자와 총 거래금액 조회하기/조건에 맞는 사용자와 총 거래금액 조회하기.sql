@@ -1,0 +1,18 @@
+/*
+JOIN과 집계함수 같이 사용하기
+1. SELECT 절에 집계함수를 제외한 컬럼들을 모두 GROUP BY절에 넣어주어야 한다.
+2. 서브쿼리(인라인 뷰)로 먼저 집계한 뒤 JOIN하기
+    -> 해당 문제에서 사용한 풀이법
+*/
+
+SELECT U.USER_ID, U.NICKNAME, B.TOTAL_SALES
+FROM USED_GOODS_USER U
+JOIN (
+    SELECT WRITER_ID, SUM(PRICE) AS TOTAL_SALES
+    FROM USED_GOODS_BOARD
+    WHERE STATUS = 'DONE'
+    GROUP BY WRITER_ID
+    HAVING SUM(PRICE) >= 700000
+) B
+  ON U.USER_ID = B.WRITER_ID
+ORDER BY B.TOTAL_SALES;
