@@ -1,0 +1,14 @@
+-- Gemini 문제
+--   EXISTS 연산자 활용
+
+SELECT U.USER_ID, U.EMAIL
+FROM USERS U
+WHERE EXISTS (
+	SELECT 1
+	FROM ORDERS O
+	WHERE ( O.ORDERED_AT >= DATE '2026-11-01' )
+	      AND ( O.ORDERED_AT < DATE '2026-12-01' )
+	      AND ( O.STATUS = 'PAID' )
+	      AND ( U.USER_ID = O.USER_ID ) -- 핵심: 바깥 테이블과 연결!
+)
+ORDER BY U.USER_ID;
