@@ -1,0 +1,15 @@
+/*
+NAME은 단일 식별자가 아니다. 
+동일한 이름이 존재할 수도 있기에 고유 식별자인 ID를 활용해야 하는 것.
+ORACLE 상위 N개 추출은 FETCH FIRST 상기
+*/
+
+SELECT NAME, DATETIME
+FROM ANIMAL_INS
+WHERE ANIMAL_ID NOT IN (
+    SELECT ANIMAL_ID
+    FROM ANIMAL_OUTS
+)
+ORDER BY DATETIME
+FETCH FIRST 3 ROWS ONLY
+;
